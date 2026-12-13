@@ -1,0 +1,455 @@
+
+.customer-shipments {
+    width: 100%;
+    padding: 10px;
+    color: #263247;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.customer-shipments * {
+    box-sizing: border-box;
+}
+
+.shipments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.shipments-header h2 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.shipments-header p {
+    margin: 0;
+    color: #7b8495;
+    font-size: 14px;
+}
+
+.shipment-refresh-btn {
+    padding: 10px 18px;
+    border: 1px solid #3157d5;
+    border-radius: 7px;
+    background: white;
+    color: #3157d5;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.shipment-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.shipment-alert {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    background: #feeceb;
+    color: #b42318;
+    font-size: 14px;
+}
+
+.shipment-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.shipment-summary-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e8ebf2;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(30, 45, 75, 0.04);
+}
+
+.shipment-summary-card span {
+    color: #7b8495;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.shipment-summary-card h3 {
+    margin: 10px 0 0;
+    color: #263247;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.shipment-empty {
+    padding: 55px 20px;
+    text-align: center;
+    background: white;
+    border: 1px solid #e8ebf2;
+    border-radius: 12px;
+    color: #7b8495;
+}
+
+.shipment-empty-icon {
+    margin-bottom: 12px;
+    font-size: 45px;
+}
+
+.shipment-empty h3 {
+    margin: 0 0 8px;
+    color: #263247;
+    font-size: 19px;
+}
+
+.shipment-empty p {
+    max-width: 430px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.shipment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.shipment-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid #e5e9f1;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(30, 45, 75, 0.04);
+}
+
+.shipment-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.shipment-label {
+    color: #8490a3;
+    font-size: 12px;
+}
+
+.shipment-card-header h3 {
+    margin: 5px 0 0;
+    color: #263247;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.shipment-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.shipment-status.packed {
+    color: #8a5b00;
+    background: #fff4d6;
+}
+
+.shipment-status.shipped {
+    color: #2458c5;
+    background: #e8efff;
+}
+
+.shipment-status.out-for-delivery {
+    color: #a44a00;
+    background: #fff0e2;
+}
+
+.shipment-status.delivered {
+    color: #167342;
+    background: #e5f7ed;
+}
+
+.shipment-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    padding: 20px 0;
+}
+
+.shipment-info-grid div,
+.shipment-detail-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.shipment-info-grid span,
+.shipment-detail-grid span {
+    color: #8490a3;
+    font-size: 12px;
+}
+
+.shipment-info-grid strong,
+.shipment-detail-grid strong {
+    color: #354158;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.shipment-progress {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 20px 5px;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.shipment-step {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    text-align: center;
+}
+
+.shipment-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: calc(50% + 20px);
+    width: calc(100% - 32px);
+    height: 2px;
+    background: #e2e6ee;
+}
+
+.shipment-step.completed:not(:last-child)::after {
+    background: #3157d5;
+}
+
+.shipment-step-circle {
+    z-index: 1;
+    display: flex;
+    width: 31px;
+    height: 31px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #dce1eb;
+    border-radius: 50%;
+    background: white;
+    color: #8a94a5;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.shipment-step.completed .shipment-step-circle {
+    border-color: #3157d5;
+    background: #3157d5;
+    color: white;
+}
+
+.shipment-step span {
+    color: #8490a3;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.shipment-step.completed span {
+    color: #3157d5;
+}
+
+.shipment-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 17px;
+}
+
+.shipment-card-footer span {
+    color: #69758a;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.shipment-details-btn {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #3157d5;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.shipment-details-btn:hover,
+.shipment-modal-done:hover {
+    background: #2445b5;
+}
+
+.shipment-loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.35);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.shipment-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.58);
+    overflow-y: auto;
+}
+
+.shipment-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 13px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.shipment-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.shipment-modal-header h2 {
+    margin: 0 0 6px;
+    color: #263247;
+    font-size: 21px;
+}
+
+.shipment-modal-header p {
+    margin: 0;
+    color: #7b8495;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.shipment-modal-close {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #f0f2f7;
+    color: #39445a;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.shipment-detail-status {
+    margin-bottom: 20px;
+}
+
+.shipment-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 20px;
+    border-radius: 9px;
+    background: #f7f8fc;
+}
+
+.shipment-detail-grid .shipment-detail-full {
+    grid-column: 1 / -1;
+}
+
+.shipment-modal-done {
+    display: block;
+    margin: 22px 0 0 auto;
+    padding: 11px 25px;
+    border: none;
+    border-radius: 7px;
+    background: #3157d5;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 850px) {
+    .shipment-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .shipment-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .shipments-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shipment-card {
+        padding: 16px;
+    }
+
+    .shipment-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shipment-progress {
+        gap: 3px;
+    }
+
+    .shipment-step span {
+        font-size: 9px;
+    }
+
+    .shipment-step:not(:last-child)::after {
+        left: calc(50% + 17px);
+        width: calc(100% - 25px);
+    }
+
+    .shipment-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .shipment-details-btn {
+        width: 100%;
+    }
+
+    .shipment-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shipment-detail-grid .shipment-detail-full {
+        grid-column: auto;
+    }
+}

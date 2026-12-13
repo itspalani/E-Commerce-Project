@@ -1,0 +1,242 @@
+
+.customer-wishlist {
+    width: 100%;
+    padding: 24px;
+    color: #263247;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.customer-wishlist * {
+    box-sizing: border-box;
+}
+
+.wishlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.wishlist-header h2 {
+    margin: 0 0 7px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.wishlist-header p {
+    margin: 0;
+    color: #788397;
+    font-size: 15px;
+}
+
+.wishlist-count {
+    padding: 10px 16px;
+    background: #ede9fe;
+    color: #6d28d9;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.wishlist-card {
+    overflow: hidden;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 41, 59, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px rgba(30, 41, 59, 0.12);
+}
+
+.wishlist-image {
+    width: 100%;
+    height: 210px;
+    background: #f1f5f9;
+}
+
+.wishlist-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.wishlist-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.wishlist-details {
+    padding: 18px;
+}
+
+.wishlist-details h3 {
+    margin: 0 0 12px;
+    color: #263247;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.wishlist-price {
+    margin: 0 0 18px;
+    color: #2563eb;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.wishlist-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.wishlist-actions button {
+    flex: 1;
+    padding: 10px 8px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wishlist-cart-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.wishlist-cart-btn:hover {
+    background: #1d4ed8;
+}
+
+.wishlist-remove-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.wishlist-remove-btn:hover {
+    background: #fecaca;
+}
+
+.wishlist-empty {
+    padding: 65px 20px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+}
+
+.wishlist-empty-icon {
+    margin-bottom: 12px;
+    font-size: 50px;
+}
+
+.wishlist-empty h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.wishlist-empty p {
+    margin: 0;
+    color: #788397;
+    font-size: 15px;
+}
+
+.wishlist-success,
+.wishlist-error {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.wishlist-success {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.wishlist-error {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+@media (max-width: 1000px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .customer-wishlist {
+        padding: 15px;
+    }
+
+    .wishlist-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wishlist-header h2 {
+        font-size: 22px;
+    }
+
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wishlist-image {
+        height: 230px;
+    }
+}
+
+
+.wishlist-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.wishlist-clear-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wishlist-clear-btn:hover {
+    background: #fecaca;
+}
+
+.wishlist-description {
+    min-height: 36px;
+    margin: 0 0 10px;
+    color: #788397;
+    font-size: 13px;
+}
+
+.wishlist-stock {
+    margin: 0 0 15px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.wishlist-cart-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}

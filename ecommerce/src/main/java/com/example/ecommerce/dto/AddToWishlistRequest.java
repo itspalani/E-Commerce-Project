@@ -1,0 +1,19 @@
+package com.example.ecommerce.dto;
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+
+public class AddToWishlistRequest {
+
+    @NotNull(message = "Product ID is required")
+    @Min(value = 1, message = "Product ID must be valid")
+    private Long productId;
+
+    public Long getProductId() {
+        return productId;
+    }
+
+    public void setProductId(Long productId) {
+        this.productId = productId;
+    }
+}
